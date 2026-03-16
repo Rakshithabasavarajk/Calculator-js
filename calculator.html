@@ -1,0 +1,83 @@
+<html>
+    <head>
+        <title>Calculator</title>
+        <style>
+            .form
+            {
+                width: 200px;
+                height: 30px;
+                border: 1px solid rgb(15, 13, 13);
+                text-align: right;
+                padding: 5px;
+                font-size: 20px;
+                background-color: rgba(217, 232, 232, 0.244);
+            }
+             button
+             {
+                cursor:pointer;
+               width: 50px;
+                height: 50px;
+                font-size: 20px;
+             }
+             body{
+
+                background:linear-gradient(skyblue,lightgreen);
+             }
+             .class1
+             {
+                text-align:center;
+             }
+        </style>
+    </head>
+    <body >
+        <div class="class1">
+        <h1> Simple Calculator</h1>
+        <input  class="form" id="AccessValue" readonly><br><br>
+
+        <button onclick="clearDisplay()">AC</button>
+        <button onclick="press('()')">()</button>
+        <button onclick="press('%')">%</button>
+        <button onclick="press('/')">/</button><br>
+
+        <button onclick="press(1)">1</button>
+        <button onclick="press(2)">2</button>
+        <button onclick="press(3)">3</button>
+        <button onclick="press('+')">+</button> <br> 
+
+        <button onclick="press(4)">4</button>
+        <button onclick="press(5)">5</button>
+        <button onclick="press(6)">6</button>
+        <button onclick="press('-')">-</button><br>
+
+        <button onclick="press(7)">7</button>
+        <button onclick="press(8)">8</button>
+        <button onclick="press(9)">9</button>
+        <button onclick="press(0)">0</button><br>
+        <button onclick="press('*')">*</button>
+
+        <button onclick="press('/')">/</button>
+       <button onclick="press('.')">.</button>
+
+        <button onclick="Calculate()">=</button><br>
+        </div>
+    <script>
+        function press(value)
+        {
+            document.getElementById("AccessValue").value += value;
+
+        }
+       function clearDisplay()
+       {
+         document.getElementById("AccessValue").value = "";
+       }
+       
+       function Calculate()
+       {
+        let exp = document.getElementById("AccessValue").value;
+        let result = eval(exp);
+        document.getElementById("AccessValue").value = result;
+       }
+       </script>
+
+    </body>
+</html>
